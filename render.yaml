@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: renewflow
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: PORT
+        value: "3001"
+      - key: DATABASE_PATH
+        value: /tmp/renewflow.db
