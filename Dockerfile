@@ -1,9 +1,9 @@
 FROM node:24-slim AS builder
 WORKDIR /app
 
-COPY package.json ./
-COPY server/package.json ./server/
-COPY client/package.json ./client/
+COPY package*.json ./
+COPY server/package*.json ./server/
+COPY client/package*.json ./client/
 
 RUN npm --prefix server ci --no-audit --no-fund && \
     npm --prefix client ci --no-audit --no-fund
